@@ -1,0 +1,7 @@
+{
+ "name":"Minimum valid resources",
+ "cpu":{"processes":[{"id":"Only","arrival":0,"burst":1}],"quantum":10},
+ "memory":{"references":[0,0,1,1],"frames":1},
+ "disk":{"requests":[0,0],"head":0,"cylinders":1,"direction":"right"},
+ "deadlock":{"available":[0],"allocation":[[1]],"maximum":[[1]]}
+}

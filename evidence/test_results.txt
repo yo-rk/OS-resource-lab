@@ -1,0 +1,66 @@
+/workspace/scratch/141ecc377079/os_resource_lab/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_health_and_all_modules (test_lab.API.test_health_and_all_modules) ... ok
+test_immutable_snapshots (test_lab.API.test_immutable_snapshots) ... ok
+test_invalid_payloads (test_lab.API.test_invalid_payloads) ... ok
+test_schema_and_malformed_json (test_lab.API.test_schema_and_malformed_json) ... ok
+test_adjacent_initial_holes_merge (test_lab.Allocation.test_adjacent_initial_holes_merge) ... ok
+test_duplicate_allocation_failure (test_lab.Allocation.test_duplicate_allocation_failure) ... ok
+test_external_fragmentation_failure (test_lab.Allocation.test_external_fragmentation_failure) ... ok
+test_policy_difference (test_lab.Allocation.test_policy_difference) ... ok
+test_split_coalesce_and_conservation (test_lab.Allocation.test_split_coalesce_and_conservation) ... ok
+test_exceeds_need_and_availability (test_lab.Banker.test_exceeds_need_and_availability) ... ok
+test_granted_without_mutating_input (test_lab.Banker.test_granted_without_mutating_input) ... ok
+test_unsafe_initial_has_inspectable_trace (test_lab.Banker.test_unsafe_initial_has_inspectable_trace) ... ok
+test_unsafe_rollback (test_lab.Banker.test_unsafe_rollback) ... ok
+test_all_direction_and_duplicate_conservation (test_lab.Disks.test_all_direction_and_duplicate_conservation) ... ok
+test_circular_left_path (test_lab.Disks.test_circular_left_path) ... ok
+test_known_totals (test_lab.Disks.test_known_totals) ... ok
+test_single_cylinder (test_lab.Disks.test_single_cylinder) ... ok
+test_idle_ties (test_lab.ExtendedCPU.test_idle_ties) ... ok
+test_priority_preemption (test_lab.ExtendedCPU.test_priority_preemption) ... ok
+test_random_all_algorithms_invariants (test_lab.ExtendedCPU.test_random_all_algorithms_invariants) ... ok
+test_ready_queue_boundary (test_lab.ExtendedCPU.test_ready_queue_boundary) ... ok
+test_srtf_known_completion (test_lab.ExtendedCPU.test_srtf_known_completion) ... ok
+test_belady (test_lab.Pages.test_belady) ... ok
+test_one_frame_and_repetitions (test_lab.Pages.test_one_frame_and_repetitions) ... ok
+test_optimal_is_lower_bound (test_lab.Pages.test_optimal_is_lower_bound) ... ok
+test_optimal_known_answer (test_lab.Pages.test_optimal_known_answer) ... ok
+test_random_safety_matches_exhaustive_permutations (test_simulator.BankerTests.test_random_safety_matches_exhaustive_permutations) ... ok
+test_safe_snapshot (test_simulator.BankerTests.test_safe_snapshot) ... ok
+test_unsafe_snapshot (test_simulator.BankerTests.test_unsafe_snapshot) ... ok
+test_zero_need_releases_resources (test_simulator.BankerTests.test_zero_need_releases_resources) ... ok
+test_boundary_arrival_before_requeue (test_simulator.CPUTests.test_boundary_arrival_before_requeue) ... ok
+test_fcfs_known_answer (test_simulator.CPUTests.test_fcfs_known_answer) ... ok
+test_idle_and_ties (test_simulator.CPUTests.test_idle_and_ties) ... ok
+test_large_quantum_matches_fcfs (test_simulator.CPUTests.test_large_quantum_matches_fcfs) ... ok
+test_random_conservation_and_metrics (test_simulator.CPUTests.test_random_conservation_and_metrics) ... ok
+test_round_robin_known_answer (test_simulator.CPUTests.test_round_robin_known_answer) ... ok
+test_sjf_does_not_preempt (test_simulator.CPUTests.test_sjf_does_not_preempt) ... ok
+test_sjf_known_answer (test_simulator.CPUTests.test_sjf_known_answer) ... ok
+test_duplicates_and_single_cylinder (test_simulator.DiskTests.test_duplicates_and_single_cylinder) ... ok
+test_known_totals (test_simulator.DiskTests.test_known_totals) ... ok
+test_random_request_conservation (test_simulator.DiskTests.test_random_request_conservation) ... ok
+test_scan_empty_initial_direction (test_simulator.DiskTests.test_scan_empty_initial_direction) ... ok
+test_scan_left (test_simulator.DiskTests.test_scan_left) ... ok
+test_scan_stops_when_finished (test_simulator.DiskTests.test_scan_stops_when_finished) ... ok
+test_sstf_tie_uses_input_order (test_simulator.DiskTests.test_sstf_tie_uses_input_order) ... ok
+test_cli_success_and_invalid_json (test_simulator.IntegrationTests.test_cli_success_and_invalid_json) ... ok
+test_disk_out_of_range_and_unknown_field (test_simulator.IntegrationTests.test_disk_out_of_range_and_unknown_field) ... ok
+test_duplicate_ids_and_work_limit (test_simulator.IntegrationTests.test_duplicate_ids_and_work_limit) ... ok
+test_exports_and_html_escaping (test_simulator.IntegrationTests.test_exports_and_html_escaping) ... ok
+test_interactive_menu_recovers (test_simulator.IntegrationTests.test_interactive_menu_recovers) ... ok
+test_invalid_values (test_simulator.IntegrationTests.test_invalid_values) ... ok
+test_samples_and_no_input_mutation (test_simulator.IntegrationTests.test_samples_and_no_input_mutation) ... ok
+test_selected_module_and_missing_section (test_simulator.IntegrationTests.test_selected_module_and_missing_section) ... ok
+test_belady_anomaly (test_simulator.MemoryTests.test_belady_anomaly) ... ok
+test_enough_frames_and_independent_snapshots (test_simulator.MemoryTests.test_enough_frames_and_independent_snapshots) ... ok
+test_hits_update_only_lru_order (test_simulator.MemoryTests.test_hits_update_only_lru_order) ... ok
+test_one_frame_and_zero_page (test_simulator.MemoryTests.test_one_frame_and_zero_page) ... ok
+test_random_lru_matches_backward_history_oracle (test_simulator.MemoryTests.test_random_lru_matches_backward_history_oracle) ... ok
+test_standard_reference (test_simulator.MemoryTests.test_standard_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 0.375s
+
+OK

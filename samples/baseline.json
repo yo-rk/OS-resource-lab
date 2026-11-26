@@ -1,0 +1,7 @@
+{
+  "name": "Baseline comparison",
+  "cpu": {"processes": [{"id":"A","arrival":0,"burst":5},{"id":"B","arrival":0,"burst":2},{"id":"C","arrival":0,"burst":1}], "quantum":2},
+  "memory": {"references":[7,0,1,2,0,3,0,4,2,3,0,3,2],"frames":3},
+  "disk": {"requests":[98,183,37,122,14,124,65,67],"head":53,"cylinders":200,"direction":"right"},
+  "deadlock": {"available":[3,3,2],"allocation":[[0,1,0],[2,0,0],[3,0,2],[2,1,1],[0,0,2]],"maximum":[[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]]}
+}

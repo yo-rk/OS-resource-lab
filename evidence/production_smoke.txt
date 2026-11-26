@@ -1,0 +1,5 @@
+Production API health: HTTP 200
+Built frontend: HTTP 200
+Built JS and CSS assets: HTTP 200
+Live HTTP simulation: FIFO preset = 9 faults
+Ctrl+C shutdown: server stopped and port closed

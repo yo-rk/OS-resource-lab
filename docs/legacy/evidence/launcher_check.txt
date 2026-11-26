@@ -1,0 +1,11 @@
+Bash launcher passed from /tmp with an output directory containing spaces.
+
+OS RESOURCE LAB
+Minimum valid resources
+  CPU: FCFS, SJF, Round Robin recorded the lowest value on this workload (0.000 time units of average waiting). Algorithm performance depends on the workload and metric.
+  Memory: FIFO, LRU recorded the lowest value on this workload (2 page faults). Algorithm performance depends on the workload and metric.
+  Disk: FCFS, SSTF, SCAN recorded the lowest value on this workload (0 cylinders of head movement). Algorithm performance depends on the workload and metric.
+  The allocation snapshot is safe. One valid completion sequence is P0.
+
+Report: /tmp/os lab checks s6gt4b02/run_20261125_193616_j5vngjhf/report.html
+Data and traces: /tmp/os lab checks s6gt4b02/run_20261125_193616_j5vngjhf

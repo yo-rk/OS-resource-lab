@@ -1,0 +1,38 @@
+test_random_safety_matches_exhaustive_permutations (test_simulator.BankerTests.test_random_safety_matches_exhaustive_permutations) ... ok
+test_safe_snapshot (test_simulator.BankerTests.test_safe_snapshot) ... ok
+test_unsafe_snapshot (test_simulator.BankerTests.test_unsafe_snapshot) ... ok
+test_zero_need_releases_resources (test_simulator.BankerTests.test_zero_need_releases_resources) ... ok
+test_boundary_arrival_before_requeue (test_simulator.CPUTests.test_boundary_arrival_before_requeue) ... ok
+test_fcfs_known_answer (test_simulator.CPUTests.test_fcfs_known_answer) ... ok
+test_idle_and_ties (test_simulator.CPUTests.test_idle_and_ties) ... ok
+test_large_quantum_matches_fcfs (test_simulator.CPUTests.test_large_quantum_matches_fcfs) ... ok
+test_random_conservation_and_metrics (test_simulator.CPUTests.test_random_conservation_and_metrics) ... ok
+test_round_robin_known_answer (test_simulator.CPUTests.test_round_robin_known_answer) ... ok
+test_sjf_does_not_preempt (test_simulator.CPUTests.test_sjf_does_not_preempt) ... ok
+test_sjf_known_answer (test_simulator.CPUTests.test_sjf_known_answer) ... ok
+test_duplicates_and_single_cylinder (test_simulator.DiskTests.test_duplicates_and_single_cylinder) ... ok
+test_known_totals (test_simulator.DiskTests.test_known_totals) ... ok
+test_random_request_conservation (test_simulator.DiskTests.test_random_request_conservation) ... ok
+test_scan_empty_initial_direction (test_simulator.DiskTests.test_scan_empty_initial_direction) ... ok
+test_scan_left (test_simulator.DiskTests.test_scan_left) ... ok
+test_scan_stops_when_finished (test_simulator.DiskTests.test_scan_stops_when_finished) ... ok
+test_sstf_tie_uses_input_order (test_simulator.DiskTests.test_sstf_tie_uses_input_order) ... ok
+test_cli_success_and_invalid_json (test_simulator.IntegrationTests.test_cli_success_and_invalid_json) ... ok
+test_disk_out_of_range_and_unknown_field (test_simulator.IntegrationTests.test_disk_out_of_range_and_unknown_field) ... ok
+test_duplicate_ids_and_work_limit (test_simulator.IntegrationTests.test_duplicate_ids_and_work_limit) ... ok
+test_exports_and_html_escaping (test_simulator.IntegrationTests.test_exports_and_html_escaping) ... ok
+test_interactive_menu_recovers (test_simulator.IntegrationTests.test_interactive_menu_recovers) ... ok
+test_invalid_values (test_simulator.IntegrationTests.test_invalid_values) ... ok
+test_samples_and_no_input_mutation (test_simulator.IntegrationTests.test_samples_and_no_input_mutation) ... ok
+test_selected_module_and_missing_section (test_simulator.IntegrationTests.test_selected_module_and_missing_section) ... ok
+test_belady_anomaly (test_simulator.MemoryTests.test_belady_anomaly) ... ok
+test_enough_frames_and_independent_snapshots (test_simulator.MemoryTests.test_enough_frames_and_independent_snapshots) ... ok
+test_hits_update_only_lru_order (test_simulator.MemoryTests.test_hits_update_only_lru_order) ... ok
+test_one_frame_and_zero_page (test_simulator.MemoryTests.test_one_frame_and_zero_page) ... ok
+test_random_lru_matches_backward_history_oracle (test_simulator.MemoryTests.test_random_lru_matches_backward_history_oracle) ... ok
+test_standard_reference (test_simulator.MemoryTests.test_standard_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.269s
+
+OK
