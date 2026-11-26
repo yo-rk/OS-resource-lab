@@ -1,3 +1,5 @@
+> **Historical Notice:** This report documents the original command-line/HTML-report capstone release (4 modules, 9 algorithms, and 33 unit tests). The current interactive GUI application (`launch.py`, `backend/app.py`, `oslab/lab.py`, and `frontend/`) expands the system to **5 interactive labs, 19 policies, and 59 automated tests**. See [README.md](../../README.md), [docs/REPORT.md](../REPORT.md), and [docs/VERIFICATION.md](../VERIFICATION.md) for current details.
+
 # OS Resource Lab — Capstone Report
 
 ## Objective

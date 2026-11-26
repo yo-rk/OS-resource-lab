@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "name": "The morning queue (SRTF)",
+  "module": "cpu",
+  "algorithm": "SRTF",
+  "data": {
+    "quantum": 2,
+    "processes": [
+      {
+        "id": "P1",
+        "arrival": 0,
+        "burst": 7,
+        "priority": 3
+      },
+      {
+        "id": "P2",
+        "arrival": 2,
+        "burst": 4,
+        "priority": 1
+      },
+      {
+        "id": "P3",
+        "arrival": 4,
+        "burst": 1,
+        "priority": 2
+      },
+      {
+        "id": "P4",
+        "arrival": 5,
+        "burst": 4,
+        "priority": 2
+      }
+    ]
+  }
+}

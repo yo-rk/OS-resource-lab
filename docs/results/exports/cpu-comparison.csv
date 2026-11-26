@@ -1,0 +1,7 @@
+algorithm,average_waiting,average_turnaround,average_response,utilization_percent,throughput
+FCFS,4.75,8.75,4.75,100.0,0.25
+SJF,4.0,8.0,4.0,100.0,0.25
+SRTF,3.0,7.0,0.5,100.0,0.25
+Round Robin,5.0,9.0,1.5,100.0,0.25
+Priority,4.75,8.75,4.75,100.0,0.25
+Preemptive Priority,3.25,7.25,1.0,100.0,0.25

@@ -1,3 +1,5 @@
+> **Historical Notice:** This document describes the preserved legacy CLI and Bash workflow (`main.py`, `run.sh`, `batch.sh`). For the main interactive React + FastAPI GUI workbench (5 labs, 19 policies, 59 automated tests), see the root [README.md](../../README.md).
+
 # OS Resource Lab
 
 An integrated Python-and-Bash capstone for comparing CPU scheduling, page replacement, HDD scheduling and Banker's safety checking.

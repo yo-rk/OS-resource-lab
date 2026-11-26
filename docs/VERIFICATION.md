@@ -1,6 +1,16 @@
 # Verification record — 26 November 2026
 
-## Executed checks
+## Executed checks (Windows pre-release verification)
+
+- **59 / 59 Python tests passed** on Windows (`Python 3.14.3`) via `.\.venv\Scripts\python.exe -m unittest discover -s tests -v`: 33 preserved CLI/algorithm tests plus 26 GUI-service/API tests. See [`evidence/test_results.txt`](../evidence/test_results.txt).
+- **TypeScript check (`tsc --noEmit`), Prettier formatting check, and Vite production build (`npm run build`) passed** on Windows (`Node v25.8.2`, `npm 11.11.1`).
+- **Dependency checks passed:** `pip check` reported no broken requirements; `npm audit` reported `0` vulnerabilities across 121 packages.
+- **Live local production server verified:** FastAPI + built `dist/` served HTTP `200` on `/` and `/api/health`, and `POST /api/simulate` returned accurate results (including Belady FIFO 9 faults and CPU SRTF comparisons).
+- **JSON validation & CLI samples verified:** All 4 bundled `samples/*.json` files passed `main.py` into a temporary output directory; 34 valid/invalid API JSON edge-case payloads returned expected HTTP `200` / `422` responses.
+- **Clean archive verification:** Exporting tracked files via `git archive` to a clean temporary directory passed all 59 Python tests and CLI execution.
+- **Browser automation note:** Live Chrome DevTools (`chrome_devtools` MCP) could not attach during the Windows release pass because Chrome remote debugging (`DevToolsActivePort`) was not active; interactive browser workflows listed below reflect the earlier 26 November 2026 Linux QA pass.
+
+## Executed checks (earlier Linux QA pass)
 
 - **59 Python tests passed** in the project-local virtual environment: 33 preserved tests plus 26 new GUI-service/API tests.
 - **TypeScript check and Vite production build passed.**
@@ -36,8 +46,9 @@ Actual application screenshots are in `docs/screenshots/`. These are not mockups
 
 ## Limits of verification
 
-- Execution and browser QA took place in a managed **Linux** workspace with Python 3.12 and Node 24, not on the owner's Windows laptop.
-- Windows commands and a Windows/Ubuntu GitHub Actions matrix are supplied. That workflow has **not** been run on GitHub and no Windows execution is claimed.
+- The earlier browser QA and Bash launcher checks took place in a managed **Linux** workspace (Python 3.12, Node 24). Subsequently, all 59 automated Python tests, `tsc --noEmit`, `prettier --check`, `npm run build`, `pip check`, `npm audit`, live local production HTTP serving, CLI sample execution, and clean `git archive` test/CLI checks were verified on **Windows** (Python 3.14.3, Node v25.8.2).
+- The GitHub Actions workflow (`.github/workflows/checks.yml`) has **not** been run on remote GitHub runners. Bash scripts (`start.sh`, `run.sh`, `batch.sh`) were not re-executed on Windows.
+- Live Chrome DevTools (`chrome_devtools` MCP) could not attach during the Windows pass because Chrome remote debugging (`DevToolsActivePort`) was unavailable; browser workflows above were verified during the earlier Linux QA pass.
 - Browser QA was direct interaction through the available browser tools. The repository includes a repeatable manual demo/checklist; no claim is made that an unattended browser test suite ran in CI.
 - Layout was visually inspected at the available desktop browser size. Responsive CSS is included; a physical mobile-device test was not performed.
 - A dependency deprecation warning from Starlette's httpx test-client compatibility appeared; it did not fail tests. Exact installed versions are recorded in `requirements-lock.txt`.

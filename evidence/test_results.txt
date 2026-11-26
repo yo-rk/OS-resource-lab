@@ -1,4 +1,11 @@
-/workspace/scratch/141ecc377079/os_resource_lab/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+Execution Date: 2026-11-26 23:21:32 (local) / 2026-11-26T17:51:32Z
+Environment: Windows 11 (AMD64) | Python 3.14.3
+Command: .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+Exit Code: 0
+Note: Machine-specific local path prefix replaced with <PROJECT_ROOT>.
+Warning observed: StarletteDeprecationWarning regarding httpx vs httpx2 in fastapi.testclient (non-fatal).
+----------------------------------------------------------------------
+<PROJECT_ROOT>\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa
 test_health_and_all_modules (test_lab.API.test_health_and_all_modules) ... ok
 test_immutable_snapshots (test_lab.API.test_immutable_snapshots) ... ok
@@ -61,6 +68,6 @@ test_random_lru_matches_backward_history_oracle (test_simulator.MemoryTests.test
 test_standard_reference (test_simulator.MemoryTests.test_standard_reference) ... ok
 
 ----------------------------------------------------------------------
-Ran 59 tests in 0.375s
+Ran 59 tests in 2.856s
 
 OK

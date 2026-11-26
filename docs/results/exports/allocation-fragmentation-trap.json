@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "Fragmentation trap",
+  "module": "allocation",
+  "algorithm": "First Fit",
+  "data": {
+    "holes": [
+      {
+        "start": 0,
+        "size": 100
+      },
+      {
+        "start": 200,
+        "size": 250
+      },
+      {
+        "start": 600,
+        "size": 150
+      }
+    ],
+    "operations": [
+      {
+        "type": "allocate",
+        "id": "A",
+        "size": 120
+      },
+      {
+        "type": "allocate",
+        "id": "B",
+        "size": 200
+      },
+      {
+        "type": "free",
+        "id": "A"
+      },
+      {
+        "type": "allocate",
+        "id": "C",
+        "size": 300
+      }
+    ]
+  }
+}

@@ -1,26 +1,72 @@
 # OS Resource Lab
 
-An interactive Operating Systems workbench built with **React, TypeScript, Vite, FastAPI, and Python**. Configure a workload, run a deterministic simulation, step through each decision, and compare policies on identical inputs.
+An interactive Operating Systems capstone workbench built with **React, TypeScript, Vite, FastAPI, and Python**. Configure workloads, execute deterministic textbook simulations, step forward and backward through decision traces, and compare algorithms side by side on identical inputs.
 
 ![OS Resource Lab overview](docs/screenshots/overview.jpg)
 
-## What you can do
+---
 
-| Lab | Implemented policies and features |
-| --- | --- |
-| CPU scheduling | FCFS, SJF, SRTF, Round Robin, non-preemptive Priority, preemptive Priority; Gantt chart, ready queue, dispatch states, per-process metrics |
-| Page replacement | FIFO, LRU, Optimal; physical frame snapshots, hits/faults/evictions, Belady’s anomaly preset |
-| Banker’s algorithm | Need matrix, safety sequence, Work/Finish trace, request evaluation, rollback on rejection, explicit apply on grant |
-| Memory allocation | First/Best/Worst Fit; explicit addresses, splitting, deallocation, coalescing, fragmentation indicator |
-| Disk scheduling | FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK; movement plots, service order and comparison |
+## Problem Statement and Academic Objectives
 
-Every lab includes editable inputs, two presets, playback, backward/forward steps, speed control, explanations, comparisons, and CSV export. Save named scenarios in your browser or transfer versioned JSON files between computers.
+Operating system resource-management policies—such as preemptive CPU scheduling, page replacement anomalies, deadlock avoidance, contiguous memory fitting, and disk head scheduling—are difficult to evaluate from static textbook definitions alone. **OS Resource Lab** makes each decision inspectable by pairing validated Python algorithm implementations with step-by-step execution traces, visual timelines, and identical-input comparisons.
 
-**These are educational simulations.** They neither measure nor control the host operating system. No accounts, databases, credentials, paid services, or internet access are needed at runtime after dependencies are installed and the frontend is built.
+**Objectives:**
 
-## Quick start on Windows PowerShell
+- Implement deterministic textbook models across five core OS resource-management domains.
+- Expose every decision through immutable step-by-step traces and interactive visualizations.
+- Compare competing policies on identical workloads without changing inputs between runs.
+- Keep experiments reproducible via portable JSON scenario files, CSV exports, and automated verification tests.
 
-Prerequisites: Python 3.10+ and Node.js 22+ with npm. Open PowerShell in this project folder.
+**Scope note:** These are educational simulations. They neither measure nor control the host operating system, and require no accounts, databases, or external network services at runtime after installation and build.
+
+---
+
+## Simulation Labs and Supported Policies
+
+| Lab | Implemented Algorithms and Policies | Key Visualizations and Features | Curated Results |
+| --- | --- | --- | --- |
+| **CPU Scheduling** | FCFS, SJF (non-preemptive), SRTF, Round Robin, Priority (non-preemptive), Preemptive Priority | Gantt timeline, dispatch-time ready queue, process state cards, per-process metrics | [cpu-scheduling.md](docs/results/cpu-scheduling.md) |
+| **Page Replacement** | FIFO, LRU, Optimal | Physical frame snapshots, hit/fault history, Belady's anomaly preset | [page-replacement.md](docs/results/page-replacement.md) |
+| **Banker's Algorithm** | Safety check and resource request evaluation | Need matrix, Work/Finish trace, safe sequence, tentative grant/rollback | [bankers-algorithm.md](docs/results/bankers-algorithm.md) |
+| **Memory Allocation** | First Fit, Best Fit, Worst Fit | Address-space map, block splitting, adjacent-hole coalescing, external fragmentation indicator | [memory-allocation.md](docs/results/memory-allocation.md) |
+| **Disk Scheduling** | FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK | Head movement SVG plot, service order trace, boundary and wrap-travel accounting | [disk-scheduling.md](docs/results/disk-scheduling.md) |
+
+Every lab includes editable inputs, two built-in presets, forward/backward step playback with speed control, step explanations, side-by-side policy comparison tables, browser `localStorage` scenario persistence, JSON scenario import/export, and CSV export.
+
+![CPU Scheduling SRTF simulation](docs/screenshots/cpu-scheduling.jpg)
+
+---
+
+## Curated GitHub-Visible Results (No Setup Required)
+
+All simulation results, traces, comparison tables, and exported scenario/CSV artifacts can be inspected directly on GitHub under [`docs/results/`](docs/results/README.md):
+
+- [CPU Scheduling Results](docs/results/cpu-scheduling.md) ([Scenario JSON](docs/results/exports/cpu-morning-queue.json) · [Comparison CSV](docs/results/exports/cpu-comparison.csv))
+- [Page Replacement Results](docs/results/page-replacement.md) ([3-Frame JSON](docs/results/exports/pages-belady-3frames.json) · [4-Frame JSON](docs/results/exports/pages-belady-4frames.json))
+- [Banker's Algorithm Results](docs/results/bankers-algorithm.md) ([Safe Scenario JSON](docs/results/exports/banker-safe-system.json))
+- [Memory Allocation Results](docs/results/memory-allocation.md) ([Scenario JSON](docs/results/exports/allocation-fragmentation-trap.json) · [Comparison CSV](docs/results/exports/allocation-fragmentation-comparison.csv))
+- [Disk Scheduling Results](docs/results/disk-scheduling.md) ([Scenario JSON](docs/results/exports/disk-across-platter.json) · [Comparison CSV](docs/results/exports/disk-comparison.csv))
+
+A preserved **legacy CLI standalone HTML report** generated by `main.py` on `samples/baseline.json` is also included at [`example_report.html`](example_report.html) (covers the original 4-module CLI subset; see [Legacy CLI Report](#preserved-legacy-cli-and-html-report)).
+
+---
+
+## Architecture and Data Flow
+
+- **Technology stack:** Python 3.10+, FastAPI, Uvicorn, Pydantic (backend/simulation); React 19, TypeScript 5.8, Vite 6, Lucide icons (frontend).
+- **Execution flow:**
+  1. The React frontend edits workload inputs and posts `{"module", "algorithm", "data"}` to `POST /api/simulate`.
+  2. `backend/app.py` delegates to `oslab/lab.py`, which validates bounds/types (`oslab/validation.py`), runs the requested policy plus all comparison policies on deep copies of the same workload, and returns immutable step snapshots and full-run metrics.
+  3. Playback in the UI updates only the selected trace index—it never mutates algorithm state. Any input edit clears stale results and increments a request-generation token to discard out-of-order responses.
+  4. In production, FastAPI serves both `/api/*` and the compiled `dist/` frontend on one origin (`127.0.0.1:8000`). In development, Vite (`127.0.0.1:5173`) proxies `/api` to FastAPI (`127.0.0.1:8000`).
+
+---
+
+## Prerequisites and Installation
+
+**Prerequisites:** Python 3.10+ (with `venv`) and Node.js 22+ with `npm`.
+
+### Windows (PowerShell)
 
 ```powershell
 py -m venv .venv
@@ -30,19 +76,17 @@ npm run build
 .\.venv\Scripts\python.exe launch.py
 ```
 
-Open **http://127.0.0.1:8000** if your browser does not open automatically. Keep the terminal open. **Press Ctrl+C in that terminal to stop the application.**
+Open **http://127.0.0.1:8000** if your browser does not open automatically. Keep the terminal open and press **Ctrl+C** to stop the server.
 
-Subsequent starts need only:
+Subsequent runs need only:
 
 ```powershell
 .\.venv\Scripts\python.exe launch.py
 ```
 
-`start.ps1` is also provided if your local PowerShell policy permits scripts. The direct Python command above does not require changing that policy.
+(`start.ps1` is also included if PowerShell script execution is permitted.)
 
-## Quick start on Ubuntu / Linux
-
-Prerequisites: Python 3.10+ with venv support, Node.js 22+, and npm.
+### Linux / macOS (Bash)
 
 ```bash
 python3 -m venv .venv
@@ -52,11 +96,9 @@ npm run build
 bash start.sh
 ```
 
-Open **http://127.0.0.1:8000**. Press **Ctrl+C** to stop. Subsequent starts use `bash start.sh`.
+Open **http://127.0.0.1:8000** and press **Ctrl+C** to stop. Subsequent runs use `bash start.sh`.
 
-The downloadable release ZIP includes a built `dist/`; you may skip the npm commands if you only want to run that build. Rebuild after editing frontend source. Git ignores `dist/`, so clones must run the build commands.
-
-## Development
+### Development Mode
 
 ```powershell
 # Windows
@@ -64,78 +106,123 @@ The downloadable release ZIP includes a built `dist/`; you may skip the npm comm
 ```
 
 ```bash
-# Linux
+# Linux / macOS
 .venv/bin/python launch.py --dev
 ```
 
-Development runs Vite at **http://127.0.0.1:5173** and FastAPI at **http://127.0.0.1:8000**. Vite proxies `/api` to Python. One Ctrl+C stops both child processes. `--no-browser` suppresses browser opening. `--port 5174` changes the development frontend port; the development API remains on 8000. In production, `--port 8010` changes the single application's port.
+Useful launcher flags: `--no-browser`, `--host 127.0.0.1`, `--port 8010` (production port, or dev frontend port).
 
-The launcher detects `.venv` automatically. It does not install dependencies or alter data at startup. A port conflict produces a startup error; stop the existing application or choose another port.
+---
 
-## Verification
+## JSON Import and Export Formats
+
+The GUI and the legacy CLI use **two distinct JSON formats**:
+
+### 1. GUI Scenario JSON (for **Import JSON** / **Export JSON** in the web app)
+
+Wraps a single lab configuration (`version: 1`, under 100 KB) and is validated via `POST /api/validate`:
+
+```json
+{
+  "version": 1,
+  "name": "Belady anomaly (3 frames)",
+  "module": "pages",
+  "algorithm": "FIFO",
+  "data": {
+    "frames": 3,
+    "references": [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]
+  }
+}
+```
+
+Valid `module` values are `"cpu"`, `"pages"`, `"banker"`, `"allocation"`, and `"disk"`. Exported scenarios from the GUI can be re-imported directly or found under [`docs/results/exports/`](docs/results/exports/).
+
+### 2. Legacy CLI Workload JSON (`samples/*.json` for `main.py`)
+
+Multi-module workload dictionaries (`name`, plus any subset of `cpu`, `memory`, `disk`, `deadlock`) used by `python main.py --input samples/baseline.json`. See [`samples/`](samples/) and [`docs/legacy/CLI_README.md`](docs/legacy/CLI_README.md).
+
+---
+
+## Verification and Automated Testing
+
+Run the automated test suite and production build:
 
 ```powershell
+# Windows
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 npm run build
 ```
 
 ```bash
+# Linux / macOS
 .venv/bin/python -m unittest discover -s tests -v
 npm run build
 ```
 
-The optional `requirements-lock.txt` records the exact Python environment used for verification; `requirements.txt` pins the direct dependencies.
+**Observed verification status:**
 
-The suite includes the original CLI/report tests plus new algorithm and API tests, known answers, randomized invariants, resource conservation, invalid inputs, and request rollback. The build runs TypeScript checking before bundling. GitHub Actions runs both on Windows and Ubuntu.
+- **59 / 59 Python `unittest` cases passed** on Windows (`tests/test_simulator.py` and `tests/test_lab.py`), covering known textbook answers, randomized conservation/oracle checks, validation rejection, API routes, HTML escaping, and CLI integration. Captured log: [`evidence/test_results.txt`](evidence/test_results.txt).
+- **TypeScript type-checking (`tsc --noEmit`), Prettier formatting check, and Vite production build (`npm run build`) passed** on Windows.
+- **Dependency checks:** `pip check` found no broken requirements; `npm audit` reported 0 vulnerabilities across 121 dependencies.
+- **GitHub Actions:** [`.github/workflows/checks.yml`](.github/workflows/checks.yml) defines an automated test + build matrix for `ubuntu-latest` and `windows-latest` (configured in-repo; not executed on remote GitHub runners prior to push).
 
-See [verification evidence](docs/VERIFICATION.md) for what was actually tested, including browser checks and platform limits. Screenshots in this README were captured from the running application.
+See [`docs/VERIFICATION.md`](docs/VERIFICATION.md) for detailed test records and verification limits.
 
-## Architecture
+---
+
+## Repository Structure
 
 ```text
-frontend/src/       React editors, visualizations, playback and local scenario storage
-backend/app.py     FastAPI endpoints and static production frontend
-oslab/lab.py       Validated, deterministic GUI simulation service
-oslab/*.py         Preserved original Python algorithms and CLI/report engine
-tests/             Algorithm, invariant, validation, API and original CLI tests
-launch.py          Cross-platform startup, readiness check and child cleanup
-docs/              Architecture, algorithms, demo, verification and viva guide
+os_resource_lab/
+├── .github/workflows/checks.yml   # Windows & Ubuntu CI test/build workflow
+├── backend/app.py                 # FastAPI routes and static dist/ serving
+├── docs/
+│   ├── results/                   # GitHub-visible results & exported JSON/CSV
+│   ├── screenshots/               # Application screenshots
+│   ├── legacy/                    # Historical CLI report, guide, and evidence
+│   ├── ALGORITHMS.md              # Policy conventions, formulas, and limits
+│   ├── ARCHITECTURE.md            # Data flow, API schema, and concurrency guards
+│   ├── DEMO.md                    # 5–7 minute demonstration script
+│   ├── REPORT.md                  # Academic project report
+│   ├── VERIFICATION.md            # Executed checks and platform limits
+│   └── VIVA.md                    # Academic viva questions and answers
+├── evidence/                      # Captured test and production smoke logs
+├── frontend/                      # React + TypeScript + Vite source
+├── oslab/                         # Core simulation engine, validation, reporting
+├── samples/                       # Bundled multi-module CLI sample JSONs
+├── tests/                         # 59 automated unit, property, API & CLI tests
+├── example_report.html            # Legacy CLI-generated standalone HTML report
+├── launch.py                      # Cross-platform GUI launcher
+├── main.py                        # Legacy CLI entry point
+├── package.json / package-lock.json
+├── requirements.txt / requirements-lock.txt
+└── start.ps1 / start.sh / run.sh / batch.sh
 ```
 
-The browser sends a workload to `/api/simulate`; Python validates it, returns an immutable trace and full-run metrics, and computes every comparison using the same input. Playback changes the selected trace index, not algorithm state. Changing inputs or algorithms clears stale results and stops playback. A request-generation token prevents old API responses from replacing newer edits.
+---
 
-## Try this first
+## Known Limitations
 
-1. Open **CPU Scheduling** → choose **Round Robin** → **Run simulation**.
-2. Use play, pause, next, previous, and the timeline slider. Compare algorithms.
-3. Open **Page Replacement** → Belady’s anomaly → run FIFO with 3 frames, then 4. Faults rise from 9 to 10.
-4. Open **Banker’s Algorithm**, request `[1,0,2]` for P1 in the safe preset, and inspect the granted state before applying it.
-5. Save a scenario, reload the page, and load it again. Export JSON to keep a portable copy.
+- **Simulation scope:** Single CPU, integer ticks, known burst lengths, zero context-switch overhead, no I/O blocking, static disk request queues, and no memory compaction.
+- **Bounded inputs:** Workload sizes are capped (e.g., up to 30 CPU processes, 2,000 total CPU burst ticks, 12 frames, 100 page/disk requests, 12 Banker processes, 6 resource types) to keep traces responsive.
+- **Browser persistence:** Saved scenarios are stored in browser `localStorage` per origin (up to 30 scenarios); use **Export JSON** for portable backups.
+- **Localhost design:** Intended for local single-user academic demonstration on loopback (`127.0.0.1`); public multi-user deployment would require authentication, rate limiting, and operational hardening.
 
-## Documentation
+---
 
-- [Architecture and API](docs/ARCHITECTURE.md)
-- [Algorithm conventions and formulas](docs/ALGORITHMS.md)
-- [Five-to-seven-minute demo](docs/DEMO.md)
-- [Project report](docs/REPORT.md)
-- [Viva questions and answers](docs/VIVA.md)
-- [Verification and limitations](docs/VERIFICATION.md)
+## Technical Documentation
 
-## GitHub publishing
+- [Algorithm Conventions and Formulas](docs/ALGORITHMS.md)
+- [Architecture and API Reference](docs/ARCHITECTURE.md)
+- [Five-to-Seven-Minute Demo Script](docs/DEMO.md)
+- [Project Report](docs/REPORT.md)
+- [Verification Record and Limits](docs/VERIFICATION.md)
+- [Viva Preparation Q&A](docs/VIVA.md)
 
-No repository has been created or pushed for you. Create an empty GitHub repository, then run the following from the source directory, substituting your real URL:
+## Preserved Legacy CLI and HTML Report
 
-```bash
-git init
-git add .
-git commit -m "Build interactive OS Resource Lab"
-git branch -M main
-git remote add origin YOUR_REPOSITORY_URL
-git push -u origin main
-```
+The original CLI/HTML-report workflow remains functional via `main.py` (`python main.py --input samples/baseline.json`) and Bash scripts (`run.sh`, `batch.sh`). [`example_report.html`](example_report.html) is a standalone report generated by that legacy CLI workflow; historical documentation lives under [`docs/legacy/`](docs/legacy/CLI_README.md).
 
-Review `git status` before committing. `.gitignore` excludes `.venv`, `node_modules`, generated outputs, environment files, build output and caches. Screenshots and documentation are included. No license is assumed; choose one before permitting third-party reuse. This Python-backed app cannot run on GitHub Pages alone; GitHub hosts the source, while the application runs locally.
+## License
 
-## Preserved original application
-
-`python main.py` and the original Bash scripts still run the older command-line/report workflow. Their original documentation is preserved under `docs/legacy/`; its module coverage and dependency statements describe that older CLI only. The GUI is the main application described above.
+No `LICENSE` file is currently committed. Choose and add a license (for example, MIT with the copyright holder's name) before permitting third-party reuse.

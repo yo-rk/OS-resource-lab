@@ -38,6 +38,8 @@ Module identifiers: `cpu`, `pages`, `banker`, `allocation`, `disk`.
 
 Scenario JSON wraps the API data in `{"version":1,"name":"My experiment","module":...,"algorithm":...,"data":...}`. Imported files must be under 100 KB, version 1, and pass backend validation before replacing editor state.
 
+Note that this single-lab GUI scenario schema differs from the legacy CLI multi-module workload schema under `samples/` (which nests sections by `cpu`, `memory`, `disk`, and `deadlock` for `main.py` and does not include `version` or `algorithm`).
+
 ## Race and timer handling
 
 Every input edit invalidates results and increments a generation counter. Late simulation responses with a different generation are ignored. Playback has a single interval managed by a React effect, which cleans it up when stopped or replaced. Navigation and reset stop playback. Preset changes remount draft editors. Imported data is validated before loading.

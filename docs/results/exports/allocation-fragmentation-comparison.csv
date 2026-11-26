@@ -1,0 +1,4 @@
+algorithm,total_free,largest_hole,external_fragmentation,failed_operations
+First Fit,500,250,0.5,2
+Best Fit,300,150,0.5,1
+Worst Fit,500,250,0.5,2
