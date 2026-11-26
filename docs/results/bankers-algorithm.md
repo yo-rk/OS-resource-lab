@@ -1,5 +1,7 @@
 # Banker's Algorithm — Simulation Results
 
+![Banker's Algorithm Safe Sequence and Granted Request](../screenshots/bankers-algorithm.png)
+
 ## Workload 1: Safe System & Resource Request Evaluation
 
 - **Scenario JSON (GUI v1):** [banker-safe-system.json](exports/banker-safe-system.json)

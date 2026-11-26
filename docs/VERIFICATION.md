@@ -1,23 +1,20 @@
-# Verification record — 26 November 2026
+# Verification record — 26–27 November 2026
 
-## Executed checks (Windows pre-release verification & GitHub Actions fix)
+## Current CI & Windows Verification
 
-- **Initial GitHub Actions run (`yo-rk/OS-resource-lab`):**
-  - `ubuntu-latest` (`Python 3.12`, `Node 22`): **59 / 59** Python tests passed and `npm run build` succeeded.
-  - `windows-latest` (`Python 3.12`): **57 / 59** passed; `test_cli_success_and_invalid_json` and `test_interactive_menu_recovers` failed with `UnicodeEncodeError: 'charmap' codec can't encode character '\u2192'` at `main.py:33` when printing Banker's safe sequence (`→`) under redirected `cp1252` stdout.
-- **Root-cause fix in `main.py`:** Added stream-aware `safe_print()` (preserves UTF-8 `→` on UTF-8 streams, degrades `→` to `->` and safely replaces other unencodable characters on legacy encodings such as `cp1252`/`cp437` without producing mojibake in `subprocess.run(..., text=True)` pipes) and set `encoding='utf-8'` on `logging.basicConfig` for `activity.log`. HTML (`report.html`) and JSON (`results.json`) exports continue to preserve Unicode `→`.
-- **Post-fix local verification (Windows 11, `Python 3.14.3`):**
-  - **59 / 59 Python tests passed** under the default local environment (`Ran 59 tests in 2.018s`, see [`evidence/test_results.txt`](../evidence/test_results.txt)).
-  - **59 / 59 Python tests passed** under simulated legacy Windows console/pipe encoding (`PYTHONIOENCODING=cp1252`, `PYTHONUTF8=0`; `Ran 59 tests in 2.134s`).
-  - Verified UTF-8 stdout preservation (`P1 → P3 → P0 → P2 → P4`), `cp1252` fallback (`P1 -> P3 -> P0 -> P2 -> P4`), non-ASCII custom workload names/paths under `cp1252`, and intact Unicode `→` inside generated `report.html` and `results.json`.
-- **TypeScript check (`tsc --noEmit`), Prettier formatting check, and Vite production build (`npm run build`) passed** on Windows (`Node v25.8.2`, `npm 11.11.1`).
-- **Dependency checks passed:** `pip check` reported no broken requirements; `npm audit` reported `0` vulnerabilities across 121 packages.
-- **Live local production server verified:** FastAPI + built `dist/` served HTTP `200` on `/` and `/api/health`, and `POST /api/simulate` returned accurate results (including Belady FIFO 9 faults and CPU SRTF comparisons).
-- **JSON validation & CLI samples verified:** All 4 bundled `samples/*.json` files passed `main.py` into a temporary output directory; 34 valid/invalid API JSON edge-case payloads returned expected HTTP `200` / `422` responses.
-- **Clean archive verification:** Exporting tracked files via `git archive` to a clean temporary directory passed all 59 Python tests and CLI execution.
-- **Browser automation note:** Live Chrome DevTools (`chrome_devtools` MCP) could not attach during the Windows release pass because Chrome remote debugging (`DevToolsActivePort`) was not active; interactive browser workflows listed below reflect the earlier 26 November 2026 Linux QA pass.
+- **GitHub Actions CI passed (`ubuntu-latest` and `windows-latest`):** [Workflow Run `45875648564`](https://github.com/yo-rk/OS-resource-lab/actions/runs/45875648564) on corrective commit `af3cdd12d6f7260f72f46b1249d75025ab2` executed all `59` Python tests and `npm run build` cleanly on both platforms.
+- **Original Windows CI failure & root-cause fix:** On the initial push, `ubuntu-latest` passed `59/59`, while `windows-latest` (`Python 3.12`) passed `57/59` because `test_cli_success_and_invalid_json` and `test_interactive_menu_recovers` hit `UnicodeEncodeError: 'charmap' codec can't encode character '\u2192'` at `main.py:33` under redirected `cp1252` stdout. Adding stream-aware `safe_print()` in `main.py` (preserving Unicode `→` on UTF-8 streams and falling back to ASCII `->` on `cp1252`/`cp437` pipes) and `encoding='utf-8'` on `activity.log` resolved the issue while keeping Unicode `→` intact in `report.html` and `results.json`.
+- **Local Windows verification (Windows 11, `Python 3.14.3`, `Node v25.8.2`):**
+  - **59 / 59 Python tests passed** under the default environment ([`evidence/test_results.txt`](../evidence/test_results.txt)) and under simulated legacy `cp1252` console encoding (`PYTHONIOENCODING=cp1252`, `PYTHONUTF8=0`; `Ran 59 tests in 2.134s`).
+  - Verified UTF-8 stdout preservation, `cp1252` fallback, non-ASCII custom workload names/paths under `cp1252`, and intact Unicode `→` inside generated `report.html` and `results.json`.
+  - **TypeScript check (`tsc --noEmit`), Prettier formatting check, and Vite production build (`npm run build`) passed.**
+  - **Dependency checks passed:** `pip check` reported no broken requirements; `npm audit` reported `0` vulnerabilities across 121 packages.
+  - **Live local production server verified:** FastAPI + built `dist/` served HTTP `200` on `/` and `/api/health`, and `POST /api/simulate` returned accurate results.
+  - **JSON validation & CLI samples verified:** All 4 bundled `samples/*.json` files passed `main.py` into a temporary output directory; 34 valid/invalid API JSON edge-case payloads returned expected HTTP `200` / `422` responses.
+  - **Clean archive verification:** Exporting tracked files via `git archive` to a clean temporary directory passed all 59 Python tests and CLI execution.
+  - **Application screenshots captured:** Genuine screenshots for all five labs (`cpu-comparison.png`, `page-replacement.png`, `bankers-algorithm.png`, `memory-allocation.png`, `disk-scheduling.png`) were captured against the live `http://127.0.0.1:8000` server using an isolated temporary Edge profile via Chrome DevTools Protocol (`docs/screenshots/`).
 
-## Executed checks (earlier Linux QA pass)
+## Earlier Linux QA Pass (Pre-Release Development)
 
 - **59 Python tests passed** in the project-local virtual environment: 33 preserved tests plus 26 new GUI-service/API tests.
 - **TypeScript check and Vite production build passed.**
@@ -51,17 +48,19 @@
 
 Actual application screenshots are in `docs/screenshots/`. These are not mockups. During QA, fixes included replacing CPU summary rows in the trace tab with actual interval rows, resetting scroll on lab navigation, synchronizing resource-column drafts, and rendering nested trace data as readable text.
 
+## Historical CLI & Bash Evidence
+
+Preserved historical evidence from the initial Python-and-Bash CLI milestone (33 tests, 4 sample batch workloads, and launcher path-with-spaces verification) is located under [`docs/legacy/evidence/`](legacy/evidence/batch_run.txt):
+- [`docs/legacy/evidence/batch_run.txt`](legacy/evidence/batch_run.txt) — `batch.sh` execution running the 33-test suite and all 4 sample workloads.
+- [`docs/legacy/evidence/launcher_check.txt`](legacy/evidence/launcher_check.txt) — `run.sh` verification invoked from `/tmp` with spaces in the output path.
+
 ## Limits of verification
 
-- The earlier browser QA and Bash launcher checks took place in a managed **Linux** workspace (Python 3.12, Node 24). Subsequently, all 59 automated Python tests, `tsc --noEmit`, `prettier --check`, `npm run build`, `pip check`, `npm audit`, live local production HTTP serving, CLI sample execution, and clean `git archive` test/CLI checks were verified on **Windows** (Python 3.14.3, Node v25.8.2).
-- The GitHub Actions workflow (`.github/workflows/checks.yml`) ran once on the initial `yo-rk/OS-resource-lab` push (`ubuntu-latest` passed `59/59` + build; `windows-latest` failed `2/59` on `cp1252` stdout before the `main.py` fix). The corrective commit has **not** yet been pushed, so remote `windows-latest` GitHub Actions verification of the fix is pending push. Bash scripts (`start.sh`, `run.sh`, `batch.sh`) were not re-executed on Windows.
-- Live Chrome DevTools (`chrome_devtools` MCP) could not attach during the Windows pass because Chrome remote debugging (`DevToolsActivePort`) was unavailable; browser workflows above were verified during the earlier Linux QA pass.
-- Browser QA was direct interaction through the available browser tools. The repository includes a repeatable manual demo/checklist; no claim is made that an unattended browser test suite ran in CI.
-- Layout was visually inspected at the available desktop browser size. Responsive CSS is included; a physical mobile-device test was not performed.
-- A dependency deprecation warning from Starlette's httpx test-client compatibility appeared; it did not fail tests. Exact installed versions are recorded in `requirements-lock.txt`.
-- The workspace preview is temporary and runs remotely. Its localhost URL is not a server on the user's laptop. The preview can stop when the workspace/session is recycled; local installation is the durable way to run it.
-- The corrective `main.py` fix and updated verification records remain uncommitted locally pending user commit and push.
+- **Cross-platform coverage:** Automated Python tests (`59/59`) and Vite production builds are verified on both `ubuntu-latest` and `windows-latest` in GitHub Actions ([Run `45875648564`](https://github.com/yo-rk/OS-resource-lab/actions/runs/45875648564)). Bash scripts (`start.sh`, `run.sh`, `batch.sh`) are verified on Linux (see historical evidence under `docs/legacy/evidence/`), not executed natively on Windows.
+- **Browser QA:** Interactive end-to-end workflows were exercised during the earlier Linux QA pass; on Windows, the live local server (`http://127.0.0.1:8000`) was driven via an isolated headless Edge CDP session to verify populated UI rendering and capture the five lab screenshots in `docs/screenshots/`.
+- **Mobile & CI UI tests:** Responsive CSS is included, and screenshots/layout were inspected at desktop viewports (`1440px` wide); no unattended browser test suite runs in CI and no physical mobile device test was performed.
+- **Test warning:** A non-fatal `StarletteDeprecationWarning` regarding `httpx` vs `httpx2` appears during `fastapi.testclient` runs (`requirements-lock.txt` records exact pinned versions).
 
 ## Model limitations
 
-No context-switch overhead, I/O blocking, multiple CPUs, live OS telemetry, memory compaction, or remote collaboration. Inputs are intentionally bounded. Saved scenarios belong to a browser profile and origin. See ALGORITHMS.md for each policy's exact conventions.
+No context-switch overhead, I/O blocking, multiple CPUs, live OS telemetry, memory compaction, or remote collaboration. Inputs are intentionally bounded. Saved scenarios belong to a browser profile and origin. See [REPORT.md](REPORT.md) for each policy's exact conventions.

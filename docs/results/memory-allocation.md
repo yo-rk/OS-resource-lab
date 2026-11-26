@@ -1,5 +1,7 @@
 # Memory Allocation — Simulation Results
 
+![Memory Allocation Address Map and Coalescing](../screenshots/memory-allocation.png)
+
 ## Workload 1: `Split, free, repeat` (Coalescing Demonstration)
 
 - **Initial Free Holes:** `[0..499]` (size `500`), `[700..999]` (size `300`) — note `[500..699]` is an unavailable gap; total managed free memory starts at `800` units.

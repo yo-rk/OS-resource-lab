@@ -1,5 +1,7 @@
 # Disk Scheduling — Simulation Results
 
+![Disk Scheduling SCAN Head Movement](../screenshots/disk-scheduling.png)
+
 ## Workload (`Across the platter`)
 
 - **Scenario JSON (GUI v1):** [disk-across-platter.json](exports/disk-across-platter.json)

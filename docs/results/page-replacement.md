@@ -1,5 +1,7 @@
 # Page Replacement — Simulation Results
 
+![Page Replacement Belady Anomaly (4 Frames FIFO)](../screenshots/page-replacement.png)
+
 ## Workload 1: Belady's Anomaly
 
 - **Reference String:** `[1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]` (12 references)

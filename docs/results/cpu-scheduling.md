@@ -18,6 +18,8 @@
 
 ## Algorithm Comparison
 
+![CPU Scheduling Algorithm Comparison](../screenshots/cpu-comparison.png)
+
 Exported CSV: [cpu-comparison.csv](exports/cpu-comparison.csv)
 
 | Algorithm | Avg Waiting | Avg Turnaround | Avg Response | Utilization (%) | Throughput (proc/tick) |

@@ -115,11 +115,10 @@ Each successful execution creates a unique folder under `outputs` containing:
 | `oslab/deadlock.py` | Banker safety check |
 | `oslab/reporting.py` | HTML charts and JSON/CSV/text export |
 | `run.sh`, `batch.sh` | Bash launch and automated test/workload execution |
-| `tests/test_simulator.py` | 33 automated tests with randomized checks |
-| `docs/REPORT.md` | Design, assumptions, formulas, results and limitations |
-| `docs/UNDERSTAND_AND_DEFEND.md` | Guided code reading, worked examples and viva preparation |
-| `docs/TEST_CASES.md` | Test coverage and expected outcomes |
-| `evidence/` | Captured test output, batch output and screenshot instructions |
+| `tests/test_simulator.py` | 33 original CLI/algorithm tests with randomized checks |
+| `docs/REPORT.md` | Consolidated report, assumptions, formulas, architecture, and limitations |
+| `docs/VERIFICATION.md` | Current cross-platform CI and local verification records |
+| `docs/legacy/evidence/` | Historical Bash batch output (`batch_run.txt`) and launcher check (`launcher_check.txt`) |
 
 ## Tests
 
