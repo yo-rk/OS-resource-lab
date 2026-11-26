@@ -1,4 +1,4 @@
-Execution Date: 2026-11-26 23:21:32 (local) / 2026-11-26T17:51:32Z
+Execution Date: 2026-11-26 23:47:53 (local) / 2026-11-26T18:17:53Z
 Environment: Windows 11 (AMD64) | Python 3.14.3
 Command: .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 Exit Code: 0
@@ -68,6 +68,6 @@ test_random_lru_matches_backward_history_oracle (test_simulator.MemoryTests.test
 test_standard_reference (test_simulator.MemoryTests.test_standard_reference) ... ok
 
 ----------------------------------------------------------------------
-Ran 59 tests in 2.856s
+Ran 59 tests in 2.000s
 
 OK

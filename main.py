@@ -11,6 +11,21 @@ from oslab.reporting import export, observations
 BASE = Path(__file__).resolve().parent
 
 
+def safe_print(*parts, file=None):
+    """Print text safely even when the terminal or pipe uses a legacy encoding."""
+    stream = sys.stdout if file is None else file
+    encoding = getattr(stream, 'encoding', None) or 'utf-8'
+    text = ' '.join(str(part) for part in parts)
+    try:
+        text.encode(encoding)
+    except LookupError:
+        encoding = 'ascii'
+        text = text.replace('\u2192', '->').encode(encoding, errors='replace').decode(encoding)
+    except UnicodeEncodeError:
+        text = text.replace('\u2192', '->').encode(encoding, errors='replace').decode(encoding, errors='replace')
+    print(text, file=stream)
+
+
 def load_workload(path):
     path = Path(path).expanduser()
     if path.stat().st_size > 1_000_000:
@@ -25,14 +40,14 @@ def execute(path, selected, output):
         directory = export(workload, results, output)
     except (ValueError, OSError, UnicodeError, RecursionError) as error:
         logging.error('Run failed: %s', error)
-        print(f'Input or output error: {error}', file=sys.stderr)
+        safe_print(f'Input or output error: {error}', file=sys.stderr)
         return 2
-    print('\nOS RESOURCE LAB')
-    print(workload.get('name', 'Custom workload'))
+    safe_print('\nOS RESOURCE LAB')
+    safe_print(workload.get('name', 'Custom workload'))
     for note in observations(results):
-        print(f'  {note}')
-    print(f'\nReport: {directory / "report.html"}')
-    print(f'Data and traces: {directory}')
+        safe_print(f'  {note}')
+    safe_print(f'\nReport: {directory / "report.html"}')
+    safe_print(f'Data and traces: {directory}')
     logging.info('Completed module=%s input=%s output=%s', selected, path, directory)
     return 0
 
@@ -41,8 +56,8 @@ def menu(output):
     source = BASE / 'samples' / 'baseline.json'
     choices = {'1': 'all', '2': 'cpu', '3': 'memory', '4': 'disk', '5': 'deadlock'}
     while True:
-        print(f'\nOS RESOURCE LAB | input: {source.name}')
-        print('1 Compare all modules\n2 CPU\n3 Memory\n4 Disk\n5 Banker safety check\n6 Load JSON workload\n0 Exit')
+        safe_print(f'\nOS RESOURCE LAB | input: {source.name}')
+        safe_print('1 Compare all modules\n2 CPU\n3 Memory\n4 Disk\n5 Banker safety check\n6 Load JSON workload\n0 Exit')
         try:
             choice = input('Choose: ').strip()
             if choice == '0':
@@ -52,16 +67,16 @@ def menu(output):
                 from oslab.validation import validate
                 validate(load_workload(candidate))
                 source = candidate
-                print('Workload loaded.')
+                safe_print('Workload loaded.')
             elif choice in choices:
                 execute(source, choices[choice], output)
             else:
-                print('Enter a number from 0 to 6.')
+                safe_print('Enter a number from 0 to 6.')
         except (ValueError, OSError, UnicodeError, RecursionError) as error:
             logging.warning('Rejected menu input: %s', error)
-            print(f'Input error: {error}')
+            safe_print(f'Input error: {error}')
         except (EOFError, KeyboardInterrupt):
-            print('\nClosed.')
+            safe_print('\nClosed.')
             return 0
 
 
@@ -74,9 +89,9 @@ def main():
     try:
         args.output.mkdir(parents=True, exist_ok=True)
         logging.basicConfig(filename=args.output / 'activity.log', level=logging.INFO,
-                            format='%(asctime)s %(levelname)s %(message)s')
+                            encoding='utf-8', format='%(asctime)s %(levelname)s %(message)s')
     except OSError as error:
-        print(f'Cannot initialize output directory: {error}', file=sys.stderr)
+        safe_print(f'Cannot initialize output directory: {error}', file=sys.stderr)
         return 2
     if args.input:
         return execute(args.input, args.module, args.output)

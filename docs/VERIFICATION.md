@@ -1,8 +1,15 @@
 # Verification record — 26 November 2026
 
-## Executed checks (Windows pre-release verification)
+## Executed checks (Windows pre-release verification & GitHub Actions fix)
 
-- **59 / 59 Python tests passed** on Windows (`Python 3.14.3`) via `.\.venv\Scripts\python.exe -m unittest discover -s tests -v`: 33 preserved CLI/algorithm tests plus 26 GUI-service/API tests. See [`evidence/test_results.txt`](../evidence/test_results.txt).
+- **Initial GitHub Actions run (`yo-rk/OS-resource-lab`):**
+  - `ubuntu-latest` (`Python 3.12`, `Node 22`): **59 / 59** Python tests passed and `npm run build` succeeded.
+  - `windows-latest` (`Python 3.12`): **57 / 59** passed; `test_cli_success_and_invalid_json` and `test_interactive_menu_recovers` failed with `UnicodeEncodeError: 'charmap' codec can't encode character '\u2192'` at `main.py:33` when printing Banker's safe sequence (`→`) under redirected `cp1252` stdout.
+- **Root-cause fix in `main.py`:** Added stream-aware `safe_print()` (preserves UTF-8 `→` on UTF-8 streams, degrades `→` to `->` and safely replaces other unencodable characters on legacy encodings such as `cp1252`/`cp437` without producing mojibake in `subprocess.run(..., text=True)` pipes) and set `encoding='utf-8'` on `logging.basicConfig` for `activity.log`. HTML (`report.html`) and JSON (`results.json`) exports continue to preserve Unicode `→`.
+- **Post-fix local verification (Windows 11, `Python 3.14.3`):**
+  - **59 / 59 Python tests passed** under the default local environment (`Ran 59 tests in 2.018s`, see [`evidence/test_results.txt`](../evidence/test_results.txt)).
+  - **59 / 59 Python tests passed** under simulated legacy Windows console/pipe encoding (`PYTHONIOENCODING=cp1252`, `PYTHONUTF8=0`; `Ran 59 tests in 2.134s`).
+  - Verified UTF-8 stdout preservation (`P1 → P3 → P0 → P2 → P4`), `cp1252` fallback (`P1 -> P3 -> P0 -> P2 -> P4`), non-ASCII custom workload names/paths under `cp1252`, and intact Unicode `→` inside generated `report.html` and `results.json`.
 - **TypeScript check (`tsc --noEmit`), Prettier formatting check, and Vite production build (`npm run build`) passed** on Windows (`Node v25.8.2`, `npm 11.11.1`).
 - **Dependency checks passed:** `pip check` reported no broken requirements; `npm audit` reported `0` vulnerabilities across 121 packages.
 - **Live local production server verified:** FastAPI + built `dist/` served HTTP `200` on `/` and `/api/health`, and `POST /api/simulate` returned accurate results (including Belady FIFO 9 faults and CPU SRTF comparisons).
@@ -47,13 +54,13 @@ Actual application screenshots are in `docs/screenshots/`. These are not mockups
 ## Limits of verification
 
 - The earlier browser QA and Bash launcher checks took place in a managed **Linux** workspace (Python 3.12, Node 24). Subsequently, all 59 automated Python tests, `tsc --noEmit`, `prettier --check`, `npm run build`, `pip check`, `npm audit`, live local production HTTP serving, CLI sample execution, and clean `git archive` test/CLI checks were verified on **Windows** (Python 3.14.3, Node v25.8.2).
-- The GitHub Actions workflow (`.github/workflows/checks.yml`) has **not** been run on remote GitHub runners. Bash scripts (`start.sh`, `run.sh`, `batch.sh`) were not re-executed on Windows.
+- The GitHub Actions workflow (`.github/workflows/checks.yml`) ran once on the initial `yo-rk/OS-resource-lab` push (`ubuntu-latest` passed `59/59` + build; `windows-latest` failed `2/59` on `cp1252` stdout before the `main.py` fix). The corrective commit has **not** yet been pushed, so remote `windows-latest` GitHub Actions verification of the fix is pending push. Bash scripts (`start.sh`, `run.sh`, `batch.sh`) were not re-executed on Windows.
 - Live Chrome DevTools (`chrome_devtools` MCP) could not attach during the Windows pass because Chrome remote debugging (`DevToolsActivePort`) was unavailable; browser workflows above were verified during the earlier Linux QA pass.
 - Browser QA was direct interaction through the available browser tools. The repository includes a repeatable manual demo/checklist; no claim is made that an unattended browser test suite ran in CI.
 - Layout was visually inspected at the available desktop browser size. Responsive CSS is included; a physical mobile-device test was not performed.
 - A dependency deprecation warning from Starlette's httpx test-client compatibility appeared; it did not fail tests. Exact installed versions are recorded in `requirements-lock.txt`.
 - The workspace preview is temporary and runs remotely. Its localhost URL is not a server on the user's laptop. The preview can stop when the workspace/session is recycled; local installation is the durable way to run it.
-- No GitHub push or public deployment has been performed.
+- The corrective `main.py` fix and updated verification records remain uncommitted locally pending user commit and push.
 
 ## Model limitations
 
